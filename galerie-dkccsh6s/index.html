@@ -19,24 +19,14 @@ body{background:var(--bg);color:var(--fg);font:400 14px/1.5 -apple-system,BlinkM
 .serif{font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase}
 
-/* Bandeau fixe (apparaît quand on quitte la couverture) */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s ease}
-.topbar.on{transform:none}
+/* Bandeau fixe */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line);}
 .topbar .t{font-size:20px;font-weight:400}
 .topbar .label{color:var(--muted)}
 
-/* Couverture */
-.cover{position:relative;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#111;color:#fff}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.1) 100%)}
-.cover-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;padding:clamp(24px,5vw,72px)}
-.cover h1{font-weight:300;font-size:clamp(46px,8vw,104px);line-height:1;margin:14px 0 12px}
-.cover .meta{opacity:.82}
-.btn{margin-top:30px;display:inline-block;border:1px solid rgba(255,255,255,.75);color:#fff;text-decoration:none;padding:14px 30px;transition:background .25s,color .25s}
-.btn:hover,.btn:focus-visible{background:#fff;color:#111}
 
 /* Grille */
-main{padding:clamp(20px,3vw,44px) clamp(8px,2vw,28px) 72px;scroll-margin-top:56px}
+main{padding:calc(56px + clamp(12px,2vw,28px)) clamp(8px,2vw,28px) 72px}
 #grid{display:flex;flex-wrap:wrap;gap:8px}
 .ph{display:block;position:relative;overflow:hidden;background:#ddd;cursor:zoom-in}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .7s ease}
@@ -73,16 +63,6 @@ footer .label{font-size:10px;line-height:2}
   <span class="label">Alexis Vassivière</span>
 </header>
 
-<section class="cover" id="cover">
-  <img src="img/full/042.jpg" alt="">
-  <div class="cover-in">
-    <p class="label">Alexis Vassivière · Photographe</p>
-    <!-- MODIFIER ICI : le grand titre (nom du client, du projet, etc.) -->
-    <h1 class="serif">Sélection</h1>
-    <p class="label meta">115 photos</p>
-    <a class="btn label" href="#galerie">Voir la galerie</a>
-  </div>
-</section>
 
 <main id="galerie"><div id="grid"></div></main>
 
@@ -122,6 +102,9 @@ footer .label{font-size:10px;line-height:2}
     im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
     var ok = function () { im.classList.add('ok'); };
     im.addEventListener('load', ok); im.addEventListener('error', ok);
+    var tw = Math.round(p.w * Math.min(1, 900 / Math.max(p.w, p.h)));
+    im.srcset = thumb(p) + ' ' + tw + 'w, ' + full(p) + ' ' + p.w + 'w';
+    im.sizes = '300px';
     im.src = thumb(p);
     if (im.complete && im.naturalWidth) ok();
     a.appendChild(im); grid.appendChild(a);
@@ -135,7 +118,7 @@ footer .label{font-size:10px;line-height:2}
     lastW = W;
     var gap = parseFloat(getComputedStyle(grid).columnGap) || 8;
     var vw = window.innerWidth;
-    var target = vw >= 1500 ? 400 : vw >= 1100 ? 340 : vw >= 700 ? 280 : 200;
+    var target = vw >= 1500 ? 600 : vw >= 1100 ? 500 : vw >= 700 ? 400 : 200;
     var i = 0;
     while (i < P.length) {
       var start = i, k = 0, sum = 0, h = 0;
@@ -157,6 +140,7 @@ footer .label{font-size:10px;line-height:2}
         used += w;
         items[idx].style.width = w + 'px';
         items[idx].style.height = Math.round(h) + 'px';
+        items[idx].firstChild.sizes = w + 'px';
       }
     }
   }
@@ -167,11 +151,6 @@ footer .label{font-size:10px;line-height:2}
     rt = setTimeout(function () { if (Math.floor(grid.clientWidth) !== lastW) layout(); }, 120);
   });
 
-  /* ---------- Bandeau ---------- */
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { $('#topbar').classList.toggle('on', !e[0].isIntersecting); },
-      { rootMargin: '-56px 0px 0px 0px' }).observe($('#cover'));
-  }
 
   /* ---------- Visionneuse ---------- */
   var cur = -1, viaPush = false, lastFocus = null;
