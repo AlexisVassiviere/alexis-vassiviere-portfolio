@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light"><!-- Thème : mets "light" (fond blanc) ou "dark" (fond noir) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- MODIFIER ICI : titre de l'onglet du navigateur -->
+<title>Sélection | Alexis Vassivière</title>
+<!-- Page privée : on demande aux moteurs de recherche de ne pas l'indexer -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#fff;--fg:#1b1b1b;--muted:#8c8c8c;--line:#ececec;--ov:#fff}
+[data-theme="dark"]{--bg:#0e0e0e;--fg:#ececec;--muted:#7d7d7d;--line:#232323;--ov:#0a0a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+
+/* Bandeau fixe (apparaît quand on quitte la couverture) */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s ease}
+.topbar.on{transform:none}
+.topbar .t{font-size:20px;font-weight:400}
+.topbar .label{color:var(--muted)}
+
+/* Couverture */
+.cover{position:relative;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#111;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.1) 100%)}
+.cover-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;padding:clamp(24px,5vw,72px)}
+.cover h1{font-weight:300;font-size:clamp(46px,8vw,104px);line-height:1;margin:14px 0 12px}
+.cover .meta{opacity:.82}
+.btn{margin-top:30px;display:inline-block;border:1px solid rgba(255,255,255,.75);color:#fff;text-decoration:none;padding:14px 30px;transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:#fff;color:#111}
+
+/* Grille */
+main{padding:clamp(20px,3vw,44px) clamp(8px,2vw,28px) 72px;scroll-margin-top:56px}
+#grid{display:flex;flex-wrap:wrap;gap:8px}
+.ph{display:block;position:relative;overflow:hidden;background:#ddd;cursor:zoom-in}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .7s ease}
+.ph img.ok{opacity:1}
+.ph:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (hover:hover){.ph:hover img{transform:scale(1.025)}}
+@media (max-width:700px){#grid{gap:4px}}
+
+footer{padding:0 24px 56px;text-align:center;color:var(--muted)}
+footer .label{font-size:10px;line-height:2}
+
+/* Visionneuse */
+.lb{position:fixed;inset:0;z-index:50;background:var(--ov);display:none;opacity:0;transition:opacity .25s ease}
+.lb.open{display:block}
+.lb.show{opacity:1}
+.lb-stage{position:absolute;inset:56px 72px 24px;cursor:pointer}
+.lb-stage img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:var(--fg);cursor:pointer;opacity:.6;transition:opacity .2s}
+.lb button:hover,.lb button:focus-visible{opacity:1}
+.lb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-close{top:4px;right:clamp(8px,2vw,24px)}
+.lb-prev{left:clamp(4px,1.5vw,16px);top:50%;margin-top:-24px}
+.lb-next{right:clamp(4px,1.5vw,16px);top:50%;margin-top:-24px}
+.lb-count{position:absolute;top:0;left:0;height:56px;display:flex;align-items:center;padding:0 clamp(16px,3vw,32px);color:var(--muted)}
+@media (max-width:700px){.lb-stage{inset:56px 0 16px}.lb-prev,.lb-next{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <!-- MODIFIER ICI : titre affiché dans le bandeau -->
+  <span class="t serif">Sélection</span>
+  <span class="label">Alexis Vassivière</span>
+</header>
+
+<section class="cover" id="cover">
+  <img src="img/full/042.jpg" alt="">
+  <div class="cover-in">
+    <p class="label">Alexis Vassivière · Photographe</p>
+    <!-- MODIFIER ICI : le grand titre (nom du client, du projet, etc.) -->
+    <h1 class="serif">Sélection</h1>
+    <p class="label meta">115 photos</p>
+    <a class="btn label" href="#galerie">Voir la galerie</a>
+  </div>
+</section>
+
+<main id="galerie"><div id="grid"></div></main>
+
+<footer>
+  <p class="label">© 2026 Alexis Vassivière</p>
+  <p class="label">Photos protégées par le droit d'auteur. Reproduction interdite sans accord écrit.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+  <div class="lb-count label" id="lb-count"></div>
+  <button class="lb-close" id="lb-close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lb-prev" id="lb-prev" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="lb-next" id="lb-next" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // Liste des photos : [numéro, largeur, hauteur, couleur moyenne]
+  var RAW = [[1,1920,2400,"#66443d"],[2,1920,2400,"#705040"],[3,1920,2400,"#70625e"],[4,1920,2400,"#787d81"],[5,1920,2400,"#8c8b8f"],[6,1920,2400,"#9a8f8f"],[7,1920,2400,"#a4a4a5"],[8,1920,2400,"#8f8178"],[9,1920,2400,"#666d85"],[10,1920,2400,"#635754"],[11,1920,2400,"#484546"],[12,1920,2400,"#5e524f"],[13,1920,2400,"#825337"],[14,1920,2400,"#385567"],[15,1920,2400,"#855045"],[16,1920,2400,"#a28875"],[17,1920,2400,"#dddad8"],[18,1920,2400,"#7f6553"],[19,1920,2400,"#706050"],[20,1920,2400,"#92705e"],[21,1920,2400,"#2e3a46"],[22,1920,2400,"#a07e60"],[23,1920,2400,"#986948"],[24,1920,2400,"#957555"],[25,1920,2400,"#7c6e69"],[26,1920,2400,"#a39084"],[27,1920,2400,"#806450"],[28,1890,2362,"#333333"],[29,1890,2362,"#503d35"],[30,1600,2400,"#3c3d3c"],[31,1890,2362,"#4b4040"],[32,1890,2362,"#4b4a4c"],[33,1600,2400,"#4f6384"],[34,1600,2400,"#80919e"],[35,1600,2400,"#747a7c"],[36,1600,2400,"#4a6e7f"],[37,1600,2400,"#969696"],[38,1920,2400,"#504b49"],[39,1536,1920,"#2c1d1c"],[40,1920,2400,"#583a36"],[41,1920,2400,"#392d2f"],[42,2400,1600,"#4c4c4c"],[43,2400,1600,"#644841"],[44,863,1079,"#734e35"],[45,863,1079,"#361e10"],[46,863,1079,"#603c29"],[47,863,1079,"#67563f"],[48,863,1079,"#475960"],[49,863,1079,"#83705d"],[50,863,1079,"#5f3926"],[51,863,1079,"#433625"],[52,863,1079,"#4e392d"],[53,863,1079,"#94897e"],[54,863,1079,"#b0b2ad"],[55,863,1079,"#723419"],[56,863,1079,"#6f756b"],[57,863,1079,"#5d4b47"],[58,863,1079,"#8c7f70"],[59,863,1079,"#907e6b"],[60,863,1079,"#9d918a"],[61,863,1079,"#36484f"],[62,863,1079,"#9dacad"],[63,863,1079,"#8e8682"],[64,863,1079,"#918a89"],[65,863,1079,"#b2a69d"],[66,863,1079,"#664c35"],[67,863,1079,"#bcaa9a"],[68,863,1079,"#77705d"],[69,863,1079,"#b7a593"],[70,863,1079,"#796a5b"],[71,862,1079,"#a49b93"],[72,863,1079,"#443c31"],[73,719,1079,"#9c947f"],[74,863,1079,"#a98f6b"],[75,863,1079,"#4e4d4a"],[76,863,1079,"#79766a"],[77,863,1079,"#826a50"],[78,863,1079,"#978f84"],[79,863,1079,"#533610"],[80,737,491,"#522b25"],[81,719,1079,"#6d4a37"],[82,719,1079,"#a04e36"],[83,719,1079,"#927b66"],[84,719,1079,"#8e6533"],[85,719,1079,"#c39f93"],[86,737,491,"#5a3f31"],[87,719,1079,"#c6aca0"],[88,737,491,"#b49378"],[89,2400,1600,"#522b24"],[90,1600,2400,"#af8d80"],[91,1600,2400,"#836b65"],[92,1600,2400,"#967d74"],[93,1600,2400,"#795b52"],[94,2400,1600,"#867d7c"],[95,2400,1600,"#8a7872"],[96,1600,2400,"#8d7166"],[97,2400,1600,"#937b6d"],[98,1600,2400,"#927a66"],[99,2400,1600,"#776969"],[100,2400,1600,"#876354"],[101,2400,1600,"#182b80"],[102,1600,2400,"#2d2114"],[103,2400,1600,"#594e4d"],[104,2400,1600,"#5a3e31"],[105,2400,1600,"#7f6c67"],[106,1600,2400,"#76554e"],[107,861,1079,"#5e6566"],[108,863,1079,"#92bac5"],[109,863,1079,"#6e6968"],[110,844,1079,"#7a7a7a"],[111,863,1079,"#9a8481"],[112,863,1079,"#53504a"],[113,863,1079,"#593f32"],[114,863,1079,"#4d140e"],[115,863,1079,"#787878"]];
+  var P = RAW.map(function (r) {
+    return { n: ('00' + r[0]).slice(-3), w: r[1], h: r[2], c: r[3], a: r[1] / r[2] };
+  });
+  var $ = function (s) { return document.querySelector(s); };
+  var grid = $('#grid'), lb = $('#lb'), lbImg = $('#lb-img'), lbCount = $('#lb-count');
+  var lbClose = $('#lb-close'), lbPrev = $('#lb-prev'), lbNext = $('#lb-next'), stage = $('#lb-stage');
+  var thumb = function (p) { return 'img/thumbs/' + p.n + '.jpg'; };
+  var full = function (p) { return 'img/full/' + p.n + '.jpg'; };
+
+  /* ---------- Grille ---------- */
+  var items = P.map(function (p, i) {
+    var a = document.createElement('a');
+    a.className = 'ph'; a.href = '#' + p.n; a.style.background = p.c;
+    a.setAttribute('aria-label', 'Ouvrir la photo ' + (i + 1));
+    var im = new Image();
+    im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+    var ok = function () { im.classList.add('ok'); };
+    im.addEventListener('load', ok); im.addEventListener('error', ok);
+    im.src = thumb(p);
+    if (im.complete && im.naturalWidth) ok();
+    a.appendChild(im); grid.appendChild(a);
+    return a;
+  });
+
+  var lastW = 0;
+  function layout() {
+    var W = Math.floor(grid.clientWidth);
+    if (!W) return;
+    lastW = W;
+    var gap = parseFloat(getComputedStyle(grid).columnGap) || 8;
+    var vw = window.innerWidth;
+    var target = vw >= 1500 ? 400 : vw >= 1100 ? 340 : vw >= 700 ? 280 : 200;
+    var i = 0;
+    while (i < P.length) {
+      var start = i, k = 0, sum = 0, h = 0;
+      while (i < P.length) {
+        sum += P[i].a; i++; k++;
+        h = (W - gap * (k - 1)) / sum;
+        if (h <= target) break;
+      }
+      var fullRow = h <= target;
+      if (fullRow && k > 1 && h < target) {
+        var sp = sum - P[i - 1].a, hp = (W - gap * (k - 2)) / sp;
+        if (Math.abs(hp - target) < Math.abs(h - target)) { i--; k--; sum = sp; h = hp; }
+      }
+      if (!fullRow) h = target; // dernière ligne incomplète : alignée à gauche
+      var used = 0;
+      for (var j = 0; j < k; j++) {
+        var idx = start + j, w = Math.floor(P[idx].a * h);
+        if (fullRow && j === k - 1) w = W - gap * (k - 1) - used;
+        used += w;
+        items[idx].style.width = w + 'px';
+        items[idx].style.height = Math.round(h) + 'px';
+      }
+    }
+  }
+  layout();
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (Math.floor(grid.clientWidth) !== lastW) layout(); }, 120);
+  });
+
+  /* ---------- Bandeau ---------- */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { $('#topbar').classList.toggle('on', !e[0].isIntersecting); },
+      { rootMargin: '-56px 0px 0px 0px' }).observe($('#cover'));
+  }
+
+  /* ---------- Visionneuse ---------- */
+  var cur = -1, viaPush = false, lastFocus = null;
+  function isOpen() { return lb.classList.contains('open'); }
+  function show(i) {
+    cur = (i + P.length) % P.length;
+    var p = P[cur];
+    lbCount.textContent = (cur + 1) + ' / ' + P.length;
+    lbImg.alt = 'Photo ' + (cur + 1);
+    lbImg.src = thumb(p);
+    var big = new Image();
+    big.onload = function () { if (P[cur] === p) lbImg.src = big.src; };
+    big.src = full(p);
+    [1, -1, 2].forEach(function (d) { new Image().src = full(P[(cur + d + P.length) % P.length]); });
+  }
+  function openAt(i) {
+    if (!isOpen()) {
+      lastFocus = document.activeElement;
+      lb.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(function () { lb.classList.add('show'); });
+      lbClose.focus({ preventScroll: true });
+    }
+    show(i);
+  }
+  function hideLb() {
+    if (!isOpen()) return;
+    lb.classList.remove('show');
+    setTimeout(function () { if (!lb.classList.contains('show')) lb.classList.remove('open'); }, 260);
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function closeLb() {
+    if (/^#\d{3}$/.test(location.hash)) {
+      if (viaPush) { history.back(); return; } // hashchange fermera la visionneuse
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    hideLb();
+  }
+  function step(d) {
+    show(cur + d);
+    history.replaceState(null, '', '#' + P[cur].n);
+  }
+  function fromHash(initial) {
+    var m = /^#(\d{3})$/.exec(location.hash);
+    var idx = m ? P.findIndex(function (p) { return p.n === m[1]; }) : -1;
+    if (idx >= 0) { if (!isOpen()) viaPush = !initial; openAt(idx); }
+    else { viaPush = false; hideLb(); }
+  }
+  window.addEventListener('hashchange', function () { fromHash(false); });
+  fromHash(true);
+
+  lbClose.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function () { step(-1); });
+  lbNext.addEventListener('click', function () { step(1); });
+  stage.addEventListener('click', function (e) {
+    var r = stage.getBoundingClientRect();
+    step(e.clientX < r.left + r.width / 2 ? -1 : 1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Tab') {
+      var f = [lbClose, lbPrev, lbNext].filter(function (b) { return b.offsetParent !== null; });
+      var at = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  var tx = null, ty = 0;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
